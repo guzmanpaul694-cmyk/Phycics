@@ -19,7 +19,11 @@ export const Emoji: React.FC<{ children: string }> = ({ children }) => (
 );
 
 const bounce = (frame: number, from: number, fps: number) =>
-  spring({ frame: frame - from, fps, config: { damping: 9, stiffness: 260, mass: 0.6 } });
+  spring({
+    frame: frame - from,
+    fps,
+    config: { damping: 9, stiffness: 260, mass: 0.6 },
+  });
 
 /**
  * Big outlined text that pops in with a quick scale bounce. When `from` is 0
@@ -35,7 +39,17 @@ export const PopText: React.FC<{
   width?: number;
   color?: string;
   rotate?: number;
-}> = ({ from, to = Infinity, top, size, children, left = SAFE.left, width = 1080 - SAFE.left - SAFE.right, color, rotate = 0 }) => {
+}> = ({
+  from,
+  to = Infinity,
+  top,
+  size,
+  children,
+  left = SAFE.left,
+  width = 1080 - SAFE.left - SAFE.right,
+  color,
+  rotate = 0,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   if (frame < from || frame >= to) return null;
@@ -64,7 +78,60 @@ export const PopText: React.FC<{
   );
 };
 
-/** Spoken captions: short phrases, middle-upper area, white with black outline. */
+export const ACCENT = { main: "#FFE600", cold: "#5CE1FF", hot: "#FF7A1A" };
+
+const COLD_WORDS = /^(freez|cold)/i;
+const HOT_WORDS = /^(hot|day|burn|sun)/i;
+const KEY_WORDS = new Set([
+  "same",
+  "temperature",
+  "metal",
+  "wood",
+  "why",
+  "trick",
+  "skin",
+  "measure",
+  "feels",
+  "heat",
+  "leaves",
+  "highway",
+  "pulls",
+  "warmth",
+  "super",
+  "fast",
+  "traffic",
+  "jam",
+  "nerves",
+  "scream",
+  "backwards",
+]);
+
+const clean = (t: string) => t.replace(/[^a-zA-Z']/g, "").toLowerCase();
+
+/** Colour for every word of a phrase: cold/hot words always, plus one yellow key word. */
+const phraseColors = (words: { text: string }[]) => {
+  const colors: (string | null)[] = words.map((w) =>
+    COLD_WORDS.test(clean(w.text))
+      ? ACCENT.cold
+      : HOT_WORDS.test(clean(w.text))
+        ? ACCENT.hot
+        : null,
+  );
+  if (colors.filter(Boolean).length === 0) {
+    let key = words.findIndex((w) => KEY_WORDS.has(clean(w.text)));
+    if (key < 0) {
+      key = words.reduce(
+        (best, w, i) =>
+          clean(w.text).length > clean(words[best].text).length ? i : best,
+        0,
+      );
+    }
+    colors[key] = ACCENT.main;
+  }
+  return colors;
+};
+
+/** Spoken captions: big, black-weight, colour-accented, middle-upper area. */
 export const BoldCaptions: React.FC<{
   tokens: Token[];
   hide: ReadonlyArray<readonly [number, number]>;
@@ -77,13 +144,14 @@ export const BoldCaptions: React.FC<{
   const page = pages.find((p) => ms >= p.startMs && ms < p.endMs);
   if (!page) return null;
   const p = bounce(frame, Math.round((page.startMs / 1000) * fps), fps);
+  const colors = phraseColors(page.words);
 
   return (
     <div
       style={{
         position: "absolute",
-        top: 470,
-        height: 230,
+        top: 450,
+        height: 270,
         left: SAFE.left,
         width: 1080 - SAFE.left - SAFE.right,
         display: "flex",
@@ -95,19 +163,39 @@ export const BoldCaptions: React.FC<{
         style={{
           fontFamily: FONT,
           fontWeight: 900,
-          fontSize: 92,
-          lineHeight: 1.08,
+          fontSize: 108,
+          lineHeight: 1.04,
+          letterSpacing: -1,
           textAlign: "center",
-          ...outline(16),
+          ...outline(18),
+          filter:
+            "drop-shadow(0 10px 0 rgba(0,0,0,0.35)) drop-shadow(0 14px 18px rgba(0,0,0,0.35))",
           transform: `scale(${0.4 + 0.6 * p})`,
         }}
       >
         {page.words.map((w, i) => {
-          const active = ms >= w.startMs && (i === page.words.length - 1 || ms < page.words[i + 1].startMs);
+          const start = Math.round((w.startMs / 1000) * fps);
+          const active =
+            ms >= w.startMs &&
+            (i === page.words.length - 1 || ms < page.words[i + 1].startMs);
+          const isKey = colors[i] !== null;
+          const punch =
+            isKey && frame >= start
+              ? 1 +
+                0.22 * Math.max(0, 1 - bounce(frame, start, fps) * 0.9) +
+                0.06
+              : 1;
           return (
             <React.Fragment key={`${w.startMs}${w.text}`}>
               {i > 0 ? " " : null}
-              <span style={{ display: "inline-block", margin: "0 6px", transform: `scale(${active ? 1.1 : 1})` }}>
+              <span
+                style={{
+                  display: "inline-block",
+                  margin: "0 6px",
+                  color: colors[i] ?? "#FFFFFF",
+                  transform: `scale(${punch * (active && !isKey ? 1.06 : 1)}) rotate(${isKey ? -3 : 0}deg)`,
+                }}
+              >
                 {w.text.replace(/[.,]+$/, "")}
               </span>
             </React.Fragment>

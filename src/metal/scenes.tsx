@@ -6,10 +6,12 @@ import {
   Hand,
   HeatArrow,
   INDEX_TIP,
+  MetalBlock,
   MetalPanel,
   Snowflake,
   Sun,
   Thermometer,
+  WoodBlock,
   WoodPanel,
 } from "./art";
 import { Emoji, PopText } from "./text";
@@ -28,13 +30,15 @@ const Full: React.FC<{ children: React.ReactNode; bg?: string }> = ({
   </svg>
 );
 
-/* 1. Same temperature? Metal vs wood, hands on both. 0–6.2 s */
+/* 1. Same temperature? A big steel block vs a big wooden block. 0–6.2 s */
+const BLOCK = { y: 820, h: 400, w: 400, metalX: 70, woodX: 560 };
+
 export const SameScene: React.FC = () => {
   const f = useCurrentFrame();
   const { wood, same, why, freezing } = BEATS.same;
   const press = (start: number) =>
     1 +
-    0.04 *
+    0.05 *
       Math.sin(Math.max(0, f - start) / 3) *
       Math.exp(-Math.max(0, f - start) / 12);
   const level = 0.45 + 0.1 * Math.exp(-f / 10) * Math.cos(f / 2.5);
@@ -45,51 +49,71 @@ export const SameScene: React.FC = () => {
   const pushMetal = tween(f, why, 14, easeInOut);
   const frost = tween(f, freezing - 4, 14);
   const shiver = f >= freezing ? Math.sin(f * 2.2) * 6 : 0;
+  const midY = BLOCK.y + BLOCK.h / 2;
 
   return (
     <AbsoluteFill>
       <AbsoluteFill
         style={{
-          transform: `scale(${1 + 0.1 * pushMetal})`,
-          transformOrigin: "300px 1150px",
+          transform: `scale(${1 + 0.08 * pushMetal})`,
+          transformOrigin: `300px ${midY}px`,
         }}
       >
-        <Full>
-          <MetalPanel x={0} y={0} w={540} h={1920} />
-          <WoodPanel x={540} y={0} w={540} h={1920} />
-          <rect x={532} y={0} width={16} height={1920} fill={C.ink} />
+        <Full bg="#4FD8E0">
+          {new Array(9).fill(0).map((_, i) => (
+            <rect
+              key={i}
+              x={-300}
+              y={i * 260 - ((f * 2) % 260)}
+              width={1680}
+              height={100}
+              fill="#7FE6EC"
+              transform="rotate(-14 540 960)"
+            />
+          ))}
           <g transform={`translate(${shiver} 0)`}>
+            <MetalBlock
+              x={BLOCK.metalX}
+              y={BLOCK.y}
+              w={BLOCK.w}
+              h={BLOCK.h}
+              frost={frost}
+            />
             <Hand
-              x={290}
-              y={1420}
-              scale={0.72 * press(0)}
+              x={-50}
+              y={midY + 60}
+              scale={0.5 * press(0)}
+              rotate={90}
               tintAmount={frost * 0.75}
             />
           </g>
-          <Hand x={830} y={1420} scale={0.72 * press(wood)} />
+          <WoodBlock x={BLOCK.woodX} y={BLOCK.y} w={BLOCK.w} h={BLOCK.h} />
+          <Hand x={1150} y={midY + 60} scale={0.5 * press(wood)} rotate={-90} />
           <Thermometer
-            x={175}
-            y={930}
+            x={BLOCK.metalX + 330}
+            y={BLOCK.y + 150}
             level={level}
             label="20°C"
-            scale={0.85}
+            scale={0.6}
           />
           <Thermometer
-            x={905}
-            y={930}
+            x={BLOCK.woodX + 330}
+            y={BLOCK.y + 150}
             level={level}
             label="20°C"
-            scale={0.85}
+            scale={0.6}
           />
           {equals > 0 ? (
-            <g transform={`translate(540 880) scale(${equals})`}>
-              <circle r={70} fill={C.yellow} stroke={C.ink} strokeWidth={8} />
+            <g
+              transform={`translate(${(BLOCK.metalX + BLOCK.w + BLOCK.woodX) / 2 + 20} ${midY}) scale(${equals})`}
+            >
+              <circle r={58} fill="#FFE600" stroke={C.ink} strokeWidth={8} />
               <text
-                y={34}
+                y={30}
                 textAnchor="middle"
                 fontFamily="Montserrat"
                 fontWeight={900}
-                fontSize={110}
+                fontSize={96}
                 fill={C.ink}
               >
                 =
@@ -97,13 +121,13 @@ export const SameScene: React.FC = () => {
             </g>
           ) : null}
           {frost > 0
-            ? new Array(7).fill(0).map((_, i) => (
+            ? new Array(8).fill(0).map((_, i) => (
                 <g key={i} opacity={frost}>
                   <Snowflake
-                    x={120 + random(`sf${i}`) * 340}
-                    y={1000 + random(`sfy${i}`) * 520}
+                    x={BLOCK.metalX + 30 + random(`sf${i}`) * 360}
+                    y={BLOCK.y - 40 + random(`sfy${i}`) * 460}
                     r={
-                      (26 + random(`sfr${i}`) * 26) *
+                      (24 + random(`sfr${i}`) * 22) *
                       Math.min(pop(f, freezing + i * 2, 10), 1.2)
                     }
                     rotate={f * 3}
@@ -114,19 +138,29 @@ export const SameScene: React.FC = () => {
         </Full>
       </AbsoluteFill>
       <PopText from={0} top={170} size={80}>
-        SAME
+        <span style={{ color: "#FFE600" }}>SAME</span>
         <br />
         TEMPERATURE?
       </PopText>
       <PopText
-        from={freezing}
-        top={1030}
-        size={80}
-        left={40}
-        width={480}
-        rotate={-8}
+        from={0}
+        top={1255}
+        size={104}
+        left={BLOCK.metalX - 40}
+        width={BLOCK.w + 80}
+        color="#DCE6F2"
       >
-        FREEZING?! <Emoji>🥶</Emoji>
+        METAL
+      </PopText>
+      <PopText
+        from={0}
+        top={1255}
+        size={104}
+        left={BLOCK.woodX - 30}
+        width={BLOCK.w + 40}
+        color="#FFB061"
+      >
+        WOOD
       </PopText>
     </AbsoluteFill>
   );
