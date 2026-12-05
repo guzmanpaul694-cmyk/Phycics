@@ -106,19 +106,22 @@ const KEY_WORDS = new Set([
   "backwards",
 ]);
 
-const clean = (t: string) => t.replace(/[^a-zA-Z']/g, "").toLowerCase();
+export const clean = (t: string) => t.replace(/[^a-zA-Z']/g, "").toLowerCase();
 
-/** Colour for every word of a phrase: cold/hot words always, plus one yellow key word. */
-const phraseColors = (words: { text: string }[]) => {
-  const colors: (string | null)[] = words.map((w) =>
-    COLD_WORDS.test(clean(w.text))
-      ? ACCENT.cold
-      : HOT_WORDS.test(clean(w.text))
-        ? ACCENT.hot
-        : null,
-  );
+/** Fixed colour for a (cleaned) word, or null. Default: Metal's cold/hot rules. */
+export type ColorFor = (word: string) => string | null;
+const metalColorFor: ColorFor = (w) =>
+  COLD_WORDS.test(w) ? ACCENT.cold : HOT_WORDS.test(w) ? ACCENT.hot : null;
+
+/** Colour for every word of a phrase: themed words always, plus one yellow key word. */
+const phraseColors = (
+  words: { text: string }[],
+  colorFor: ColorFor,
+  keyWords: ReadonlySet<string>,
+) => {
+  const colors: (string | null)[] = words.map((w) => colorFor(clean(w.text)));
   if (colors.filter(Boolean).length === 0) {
-    let key = words.findIndex((w) => KEY_WORDS.has(clean(w.text)));
+    let key = words.findIndex((w) => keyWords.has(clean(w.text)));
     if (key < 0) {
       key = words.reduce(
         (best, w, i) =>
@@ -135,7 +138,9 @@ const phraseColors = (words: { text: string }[]) => {
 export const BoldCaptions: React.FC<{
   tokens: Token[];
   hide: ReadonlyArray<readonly [number, number]>;
-}> = ({ tokens, hide }) => {
+  colorFor?: ColorFor;
+  keyWords?: ReadonlySet<string>;
+}> = ({ tokens, hide, colorFor = metalColorFor, keyWords = KEY_WORDS }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const pages = useMemo(() => buildPages(buildWords(tokens)), [tokens]);
@@ -144,7 +149,7 @@ export const BoldCaptions: React.FC<{
   const page = pages.find((p) => ms >= p.startMs && ms < p.endMs);
   if (!page) return null;
   const p = bounce(frame, Math.round((page.startMs / 1000) * fps), fps);
-  const colors = phraseColors(page.words);
+  const colors = phraseColors(page.words, colorFor, keyWords);
 
   return (
     <div

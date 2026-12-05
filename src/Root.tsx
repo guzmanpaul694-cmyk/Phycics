@@ -1,5 +1,6 @@
 import { MyComposition } from "./Composition";
 import { GambaComposition } from "./gamba/Gamba";
+import { GeckoComposition } from "./gecko/Gecko";
 import { MetalComposition } from "./metal/Metal";
 import { OjosComposition } from "./ojos/Ojos";
 
@@ -10,6 +11,7 @@ export const RemotionRoot: React.FC = () => {
       <GambaComposition />
       <OjosComposition />
       <MetalComposition />
+      <GeckoComposition />
     </>
   );
 };
