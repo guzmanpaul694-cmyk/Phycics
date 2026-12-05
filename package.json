@@ -9,7 +9,12 @@
   },
   "private": true,
   "dependencies": {
+    "@remotion/captions": "4.0.548",
     "@remotion/cli": "4.0.548",
+    "@remotion/fonts": "4.0.548",
+    "@remotion/install-whisper-cpp": "4.0.548",
+    "@remotion/media": "4.0.548",
+    "mediabunny": "1.66.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "remotion": "4.0.548"
