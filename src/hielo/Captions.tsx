@@ -3,11 +3,11 @@ import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { COLORS, FONT, pop } from "./theme";
 import type { Token } from "./transcript";
 
-type Word = { text: string; startMs: number; endMs: number };
-type Page = { words: Word[]; startMs: number; endMs: number };
+export type Word = { text: string; startMs: number; endMs: number };
+export type Page = { words: Word[]; startMs: number; endMs: number };
 
 /** Whisper splits "shouldn't" into "shouldn" + "'t": glue such tokens back on. */
-const buildWords = (tokens: Token[]): Word[] => {
+export const buildWords = (tokens: Token[]): Word[] => {
   const words: Word[] = [];
   for (const token of tokens) {
     const last = words[words.length - 1];
@@ -25,7 +25,7 @@ const MAX_WORDS = 3;
 const MAX_CHARS = 17;
 
 /** Short phrases: at most 3 words, broken at punctuation. */
-const buildPages = (words: Word[]): Page[] => {
+export const buildPages = (words: Word[]): Page[] => {
   const pages: Page[] = [];
   let current: Word[] = [];
   const flush = () => {
