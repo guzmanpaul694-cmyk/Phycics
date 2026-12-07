@@ -168,7 +168,14 @@ export const BoldCaptions: React.FC<{
         style={{
           fontFamily: FONT,
           fontWeight: 900,
-          fontSize: 108,
+          fontSize: Math.min(
+            108,
+            Math.floor(
+              820 /
+                (Math.max(...page.words.map((w) => w.text.trim().length)) *
+                  0.7),
+            ),
+          ),
           lineHeight: 1.04,
           letterSpacing: -1,
           textAlign: "center",
