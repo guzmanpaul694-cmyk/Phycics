@@ -4,6 +4,7 @@ import { GeckoComposition } from "./gecko/Gecko";
 import { MirrorComposition } from "./mirror/Mirror";
 import { CurtainComposition } from "./curtain/Curtain";
 import { PopcornComposition } from "./popcorn/Popcorn";
+import { CatEyesComposition } from "./cateyes/CatEyes";
 import { MetalComposition } from "./metal/Metal";
 import { OjosComposition } from "./ojos/Ojos";
 
@@ -18,6 +19,7 @@ export const RemotionRoot: React.FC = () => {
       <MirrorComposition />
       <CurtainComposition />
       <PopcornComposition />
+      <CatEyesComposition />
     </>
   );
 };
