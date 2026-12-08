@@ -6,6 +6,7 @@ import { CurtainComposition } from "./curtain/Curtain";
 import { PopcornComposition } from "./popcorn/Popcorn";
 import { CatEyesComposition } from "./cateyes/CatEyes";
 import { ChalkboardComposition } from "./chalkboard/Chalkboard";
+import { SkyComposition } from "./sciencelies01-sky/Sky";
 import { MetalComposition } from "./metal/Metal";
 import { OjosComposition } from "./ojos/Ojos";
 
@@ -22,6 +23,7 @@ export const RemotionRoot: React.FC = () => {
       <PopcornComposition />
       <CatEyesComposition />
       <ChalkboardComposition />
+      <SkyComposition />
     </>
   );
 };
