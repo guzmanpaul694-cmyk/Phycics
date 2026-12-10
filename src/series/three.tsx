@@ -35,7 +35,11 @@ const m4 = new THREE.Matrix4();
  * A group glued to the camera: children placed in screen pixels via
  * <ImpactText3D>. Use the same pose as <CameraRig>.
  */
-export const Hud: React.FC<{ pose: Pose; children: React.ReactNode }> = ({ pose, children }) => {
+export const Hud: React.FC<{ pose: Pose; children: React.ReactNode; lights?: boolean }> = ({
+  pose,
+  children,
+  lights = true,
+}) => {
   const eye = new THREE.Vector3(...pose.pos);
   m4.lookAt(eye, new THREE.Vector3(...pose.look), new THREE.Vector3(0, 1, 0));
   const q = new THREE.Quaternion().setFromRotationMatrix(m4);
@@ -44,9 +48,11 @@ export const Hud: React.FC<{ pose: Pose; children: React.ReactNode }> = ({ pose,
   return (
     <group position={eye} quaternion={q}>
       <group position={[0, 0, -HUD_DIST]} scale={upp}>
-        {/* Strong light just for the text so it is never dark. */}
-        <pointLight position={[-300, 500, 700]} intensity={3} decay={0} />
-        <pointLight position={[400, -200, 500]} intensity={1.4} decay={0} color="#FFF3D6" />
+        {/* Strong light just for the text so it is never dark. Point lights
+            shade every pixel of the scene: pass lights={false} in heavy
+            scenes that already have bright key/fill lights. */}
+        {lights && <pointLight position={[-300, 500, 700]} intensity={3} decay={0} />}
+        {lights && <pointLight position={[400, -200, 500]} intensity={1.4} decay={0} color="#FFF3D6" />}
         {children}
       </group>
     </group>
@@ -105,7 +111,8 @@ export const ImpactText3D: React.FC<{
   const local = frame - from;
   const wobble = Math.sin(local * 0.09) * 3;
   const punch = from <= 0 && appear === undefined ? 1.08 - 0.08 * bounceIn(frame, 0) : 1;
-  const scale = Math.max(0.001, (0.25 + 0.75 * p) * out * punch);
+  // In `appear` mode (loop ending) grow from nothing to the frame-0 size.
+  const scale = Math.max(0.001, appear !== undefined ? (appear * 1.08) / 1.093 : (0.25 + 0.75 * p) * out * punch);
   const front = new THREE.MeshPhysicalMaterial({
     color,
     emissive: color,
