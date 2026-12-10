@@ -9,6 +9,7 @@ import { ChalkboardComposition } from "./chalkboard/Chalkboard";
 import { SkyComposition } from "./sciencelies01-sky/Sky";
 import { MicrowaveComposition } from "./sciencelies02-microwave/Microwave";
 import { BrainfreezeComposition } from "./sciencelies03-brainfreeze/Brainfreeze";
+import { MentosComposition } from "./sciencelies04-mentos/Mentos";
 import { MetalComposition } from "./metal/Metal";
 import { OjosComposition } from "./ojos/Ojos";
 
@@ -28,6 +29,7 @@ export const RemotionRoot: React.FC = () => {
       <SkyComposition />
       <MicrowaveComposition />
       <BrainfreezeComposition />
+      <MentosComposition />
     </>
   );
 };
