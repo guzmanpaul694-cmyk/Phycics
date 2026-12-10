@@ -11,7 +11,7 @@ import { ImpactEmoji } from "../series/ImpactEmoji";
 import { IMPACT, SERIES_COLORS } from "../series/layout";
 import { bounceIn, shakeAt } from "../series/motion";
 import { SeriesBadge } from "../series/SeriesBadge";
-import { SeriesSfx } from "../series/Sfx";
+import { SeriesMusic, SeriesSfx } from "../series/Sfx";
 import { FontGate } from "../series/three";
 import { WordCaptions, WordColor, keywordFrames } from "../series/WordCaptions";
 import { A, IMPACTS, LOOP_LOCK, S, TOTAL } from "./timings";
@@ -279,6 +279,7 @@ const MicrowaveVideo: React.FC<Props> = () => {
       <SeriesBadge episode={2} />
       <Audio src={staticFile(NARRATION)} />
       <SeriesSfx whooshes={WHOOSHES} pops={POPS} />
+      <SeriesMusic src="music/microwave-bgm.wav" />
     </AbsoluteFill>
   );
 };

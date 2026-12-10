@@ -26,3 +26,12 @@ export const SeriesSfx: React.FC<{
     ))}
   </>
 );
+
+/**
+ * Background music for an episode, made by scripts/music.py (same length as
+ * the video, loops seamlessly, already ducked under the narration).
+ * Default 10 % volume keeps it ~16 dB under the voice.
+ */
+export const SeriesMusic: React.FC<{ src: string; volume?: number }> = ({ src, volume = 0.1 }) => (
+  <Audio src={staticFile(src)} volume={volume} />
+);
