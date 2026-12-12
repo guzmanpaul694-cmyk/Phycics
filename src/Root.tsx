@@ -11,6 +11,8 @@ import { MicrowaveComposition } from "./sciencelies02-microwave/Microwave";
 import { MetalComposition } from "./metal/Metal";
 import { OjosComposition } from "./ojos/Ojos";
 import { BatsComposition } from "./sciencelies05-bats/Bats";
+import { GoldfishCharacterCompositions } from "./sciencelies06-goldfish/Character";
+import { GoldfishComposition } from "./sciencelies06-goldfish/Goldfish";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -28,6 +30,8 @@ export const RemotionRoot: React.FC = () => {
       <SkyComposition />
       <MicrowaveComposition />
       <BatsComposition />
+      <GoldfishComposition />
+      <GoldfishCharacterCompositions />
     </>
   );
 };
