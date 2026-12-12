@@ -1,6 +1,6 @@
 import React from "react";
 
-export type Mood = "smile" | "wink" | "yawn" | "wow" | "happy" | "surprised" | "cold";
+export type Mood = "smile" | "wink" | "yawn" | "wow" | "happy" | "surprised" | "cold" | "grumpy";
 
 /** Eye openness with a natural blink every ~2.5 s (per seed). */
 export const blinkAt = (f: number, seed: number) => {
@@ -81,6 +81,14 @@ export const CuteFace: React.FC<{
           </mesh>
         ))}
       </group>
+    );
+  } else if (mood === "grumpy") {
+    // offended frown (an upside-down smile), a bit lower on the face
+    mouth = (
+      <mesh position={[0, -0.33 * r, 0.92 * r]} rotation={[-0.1, 0, 0]}>
+        <torusGeometry args={[0.15 * r, 0.04 * r, 8, 18, Math.PI]} />
+        {black}
+      </mesh>
     );
   } else {
     const wide = mood === "happy" || mood === "wink" ? 1.25 : 1;
