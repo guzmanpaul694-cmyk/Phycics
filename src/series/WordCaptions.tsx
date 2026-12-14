@@ -43,7 +43,9 @@ export const WordCaptions: React.FC<{
   keys: ReadonlySet<string>;
   hide?: ReadonlyArray<readonly [number, number]>;
   top?: number;
-}> = ({ tokens, colorFor, keys, hide = [], top = CAPTION.top }) => {
+  /** Scale of the text and outline (1 = series default). */
+  size?: number;
+}> = ({ tokens, colorFor, keys, hide = [], top = CAPTION.top, size = 1 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const pages = useMemo(() => buildPages(buildWords(tokens)), [tokens]);
@@ -52,7 +54,7 @@ export const WordCaptions: React.FC<{
   const page = pages.find((p) => ms >= p.startMs && ms < p.endMs);
   if (!page) return null;
   const longest = Math.max(...page.words.map((w) => clean(w.text).length));
-  const fontSize = Math.min(118, Math.floor(860 / (Math.max(longest, 6) * 0.72)));
+  const fontSize = Math.floor(size * Math.min(118, Math.floor(860 / (Math.max(longest, 6) * 0.72))));
 
   return (
     <div
@@ -77,10 +79,10 @@ export const WordCaptions: React.FC<{
           letterSpacing: -1,
           textAlign: "center",
           color: "#FFFFFF",
-          WebkitTextStroke: "20px #000000",
+          WebkitTextStroke: `${Math.round(20 * size)}px #000000`,
           paintOrder: "stroke fill",
           filter:
-            "drop-shadow(0 10px 0 rgba(0,0,0,0.4)) drop-shadow(0 16px 18px rgba(0,0,0,0.35))",
+            `drop-shadow(0 ${Math.round(10 * size)}px 0 rgba(0,0,0,0.4)) drop-shadow(0 ${Math.round(16 * size)}px ${Math.round(18 * size)}px rgba(0,0,0,0.35))`,
         }}
       >
         {page.words.map((w, i) => {

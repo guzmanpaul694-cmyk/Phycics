@@ -358,7 +358,7 @@ const BrainVideo: React.FC<Props> = () => {
           <RevealBurst m={METER} until={BURST_UNTIL} />
         </AbsoluteFill>
       </FilmLook>
-      <WordCaptions tokens={TOKENS} colorFor={wordColor} keys={KEYS} hide={[[LOOP_LOCK, 99999]]} />
+      <WordCaptions tokens={TOKENS} colorFor={wordColor} keys={KEYS} hide={[[LOOP_LOCK, 99999]]} size={0.7} />
       <DidYou />
       <ClueCounter clues={CLUES} hideAt={REVEAL} />
       <FollowButton at={FOLLOW} next={9} label="True or False #9 coming" top={890} />
