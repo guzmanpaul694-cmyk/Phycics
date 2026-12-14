@@ -13,6 +13,8 @@ import { OjosComposition } from "./ojos/Ojos";
 import { BatsComposition } from "./sciencelies05-bats/Bats";
 import { GoldfishCharacterCompositions } from "./sciencelies06-goldfish/Character";
 import { GoldfishComposition } from "./sciencelies06-goldfish/Goldfish";
+import { LightningComposition } from "./sciencelies07-lightning/Lightning";
+import { EmpireStillCompositions } from "./sciencelies07-lightning/Character";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -32,6 +34,8 @@ export const RemotionRoot: React.FC = () => {
       <BatsComposition />
       <GoldfishComposition />
       <GoldfishCharacterCompositions />
+      <LightningComposition />
+      <EmpireStillCompositions />
     </>
   );
 };
