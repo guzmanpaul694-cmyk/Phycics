@@ -12,7 +12,8 @@ const outlined = (px: number, color = "#FFFFFF"): React.CSSProperties => ({
 });
 
 /** TikTok-style "Follow +" pill at ~70 %: slides in, pulses twice, gets tapped, slides out. */
-export const FollowButton: React.FC<{ at: FollowTiming; next: number }> = ({ at: FOLLOW, next }) => {
+/** `label` replaces the default "Science Lies #n coming 👀" line. */
+export const FollowButton: React.FC<{ at: FollowTiming; next: number; label?: string; top?: number }> = ({ at: FOLLOW, next, label, top = 1000 }) => {
   const f = useCurrentFrame();
   if (f < FOLLOW.in || f >= FOLLOW.gone) return null;
   const slideIn = tween(f, FOLLOW.in, 9);
@@ -27,7 +28,7 @@ export const FollowButton: React.FC<{ at: FollowTiming; next: number }> = ({ at:
   const finger = tk >= -10 && tk < 12;
   const fk = Math.min(1, (tk + 10) / 10);
   return (
-    <div style={{ position: "absolute", left: x, top: 1000 }}>
+    <div style={{ position: "absolute", left: x, top }}>
       <div
         style={{
           display: "inline-flex",
@@ -78,7 +79,7 @@ export const FollowButton: React.FC<{ at: FollowTiming; next: number }> = ({ at:
         />
       )}
       <div style={{ marginTop: 26, marginLeft: 8, ...bold, fontSize: 48, ...outlined(9), whiteSpace: "nowrap" }}>
-        Science Lies #{next} coming <span style={{ WebkitTextStroke: 0 }}>👀</span>
+        {label ?? `Science Lies #${next} coming`} <span style={{ WebkitTextStroke: 0 }}>👀</span>
       </div>
     </div>
   );

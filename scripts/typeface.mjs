@@ -6,7 +6,7 @@ import opentype from "opentype.js";
 const [src, out] = process.argv.slice(2);
 const font = opentype.loadSync(src);
 const chars =
-  "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 !?#.,:;'\"-–+=&%()/↓";
+  "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 !?#.,:;'\"-–+=&%()/↓→";
 function reverseContours(cmds) {
   const out = [];
   let contour = [];
