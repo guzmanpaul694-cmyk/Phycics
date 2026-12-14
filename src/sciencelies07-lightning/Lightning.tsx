@@ -360,7 +360,7 @@ const LightningVideo: React.FC<Props> = () => {
           <CutFlash at={[S.path, S.again, S.count, S.outro]} />
         </AbsoluteFill>
       </FilmLook>
-      <WordCaptions tokens={TOKENS} colorFor={wordColor} keys={KEYS} hide={[[LOOP_LOCK, 99999]]} />
+      <WordCaptions tokens={TOKENS} colorFor={wordColor} keys={KEYS} hide={[[LOOP_LOCK, 99999]]} size={0.7} />
       <FollowButton at={FOLLOW} next={8} />
       <WaitTag />
       <SeriesBadge episode={7} stampAt={A.science} />

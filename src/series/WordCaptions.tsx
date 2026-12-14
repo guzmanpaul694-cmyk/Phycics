@@ -99,7 +99,7 @@ export const WordCaptions: React.FC<{
               <span
                 style={{
                   display: "inline-block",
-                  margin: "0 14px",
+                  margin: `0 ${Math.round(14 + 30 * (1 - size))}px`,
                   color: color ?? "#FFFFFF",
                   transform: `scale(${scale}) rotate(${color ? -3 : 0}deg) translateY(${(1 - b) * 30}px)`,
                 }}
