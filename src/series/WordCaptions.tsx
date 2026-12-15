@@ -45,7 +45,12 @@ export const WordCaptions: React.FC<{
   top?: number;
   /** Scale of the text and outline (1 = series default). */
   size?: number;
-}> = ({ tokens, colorFor, keys, hide = [], top = CAPTION.top, size = 1 }) => {
+  /** Band position (defaults: the series safe zone). */
+  left?: number;
+  width?: number;
+  /** Outline width in px (default 20 × size). */
+  stroke?: number;
+}> = ({ tokens, colorFor, keys, hide = [], top = CAPTION.top, size = 1, left = SAFE.left, width = SAFE_WIDTH, stroke }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const pages = useMemo(() => buildPages(buildWords(tokens)), [tokens]);
@@ -62,8 +67,8 @@ export const WordCaptions: React.FC<{
         position: "absolute",
         top,
         height: CAPTION.height,
-        left: SAFE.left,
-        width: SAFE_WIDTH,
+        left,
+        width,
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -79,7 +84,7 @@ export const WordCaptions: React.FC<{
           letterSpacing: -1,
           textAlign: "center",
           color: "#FFFFFF",
-          WebkitTextStroke: `${Math.round(20 * size)}px #000000`,
+          WebkitTextStroke: `${stroke ?? Math.round(20 * size)}px #000000`,
           paintOrder: "stroke fill",
           filter:
             `drop-shadow(0 ${Math.round(10 * size)}px 0 rgba(0,0,0,0.4)) drop-shadow(0 ${Math.round(16 * size)}px ${Math.round(18 * size)}px rgba(0,0,0,0.35))`,
@@ -99,7 +104,7 @@ export const WordCaptions: React.FC<{
               <span
                 style={{
                   display: "inline-block",
-                  margin: `0 ${Math.round(14 + 30 * (1 - size))}px`,
+                  margin: `0 ${size >= 1 ? 14 : Math.round(10 + 16 * size)}px`,
                   color: color ?? "#FFFFFF",
                   transform: `scale(${scale}) rotate(${color ? -3 : 0}deg) translateY(${(1 - b) * 30}px)`,
                 }}

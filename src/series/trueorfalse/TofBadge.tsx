@@ -10,7 +10,13 @@ import { TOF } from "./layout";
  * so the last frame flows into frame 0 (same motion as the SCIENCE LIES badge).
  * TRUE and FALSE get equal weight: the badge never hints at the answer.
  */
-export const TofBadge: React.FC<{ episode: number; liftFrames?: number }> = ({ episode, liftFrames = 8 }) => {
+export const TofBadge: React.FC<{ episode: number; liftFrames?: number; left?: number; top?: number; size?: number }> = ({
+  episode,
+  liftFrames = 8,
+  left = BADGE.left,
+  top = BADGE.top,
+  size = 1,
+}) => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
   const slam =
@@ -34,10 +40,10 @@ export const TofBadge: React.FC<{ episode: number; liftFrames?: number }> = ({ e
       <div
         style={{
           position: "absolute",
-          top: BADGE.top,
-          left: BADGE.left,
-          transform: `rotate(-5deg) scale(${scale})`,
-          transformOrigin: "30% 50%",
+          top,
+          left,
+          transform: `rotate(-5deg) scale(${scale * size})`,
+          transformOrigin: "0% 50%",
         }}
       >
         <div

@@ -7,3 +7,4 @@ export type { MeterTiming, Tip } from "./TensionMeter";
 export { ClueCounter } from "./ClueCounter";
 export { RevealBurst } from "./RevealBurst";
 export { Heartbeat, TofSfx, heartbeatFrames } from "./TensionSfx";
+export { BrassScale, BrassScaleModel } from "./BrassScale";

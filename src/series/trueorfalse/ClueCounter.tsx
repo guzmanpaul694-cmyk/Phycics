@@ -4,7 +4,13 @@ import { FONT } from "../../hielo/theme";
 import { TOF } from "./layout";
 
 /** "CLUE n/N" that stamps in at each clue (top-right), with progress dots. */
-export const ClueCounter: React.FC<{ clues: ReadonlyArray<number>; hideAt: number }> = ({ clues, hideAt }) => {
+export const ClueCounter: React.FC<{ clues: ReadonlyArray<number>; hideAt: number; left?: number; top?: number; size?: number }> = ({
+  clues,
+  hideAt,
+  left,
+  top = TOF.clue.top,
+  size = 1,
+}) => {
   const f = useCurrentFrame();
   const n = clues.filter((c) => f >= c).length;
   if (n === 0 || f >= hideAt + 6) return null;
@@ -16,10 +22,10 @@ export const ClueCounter: React.FC<{ clues: ReadonlyArray<number>; hideAt: numbe
     <div
       style={{
         position: "absolute",
-        right: TOF.clue.right,
-        top: TOF.clue.top,
-        transform: `scale(${stamp * out}) rotate(${5 + 1.5 * Math.sin(f * 0.12)}deg)`,
-        transformOrigin: "70% 50%",
+        ...(left !== undefined ? { left } : { right: TOF.clue.right }),
+        top,
+        transform: `scale(${stamp * out * size}) rotate(${5 + 1.5 * Math.sin(f * 0.12)}deg)`,
+        transformOrigin: left !== undefined ? "0% 50%" : "70% 50%",
       }}
     >
       {ring >= 0 && (
